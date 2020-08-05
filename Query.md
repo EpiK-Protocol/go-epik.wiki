@@ -1,0 +1,1 @@
+Query quads statements from EpiK Protocol is similar with querying file from FileCoin.
