@@ -1,3 +1,1 @@
-## Primary Offering
-
-## Secondary Offering
+The offering of EPK will be divided into primary offering and secondary offering.
