@@ -1,0 +1,1 @@
+EpiK Protocol's mining strategy is compatible with FileCoin.
