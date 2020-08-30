@@ -40,7 +40,7 @@ sudo make install
 
 #### 3 Launch Node
 
-Launch EpiK Protocol daemon firstly via screen.
+Launch epik daemon firstly via screen.
 
 ```bash
 apt install screen 
@@ -50,7 +50,7 @@ epik daemon
 
 #### 4 Create Wallet
 
-EpiK Protocl supports bls and secp256k1 wallet. Miner's wallet should be type of bls.
+EpiK Protocol supports bls and secp256k1 wallet. Miner's wallet should be type of bls.
 
 ```bash
 ./epik wallet new bls
@@ -76,7 +76,7 @@ epik send [address] [amount]
 
 #### 5 Register Miner
 
-Miner should deposit tEPK (100 EPK per GB) to register as a new miner. 
+User should deposit tEPK (100 EPK per GB) to register a new miner. 
 
 ##### 5.1 Faucet
 
@@ -84,7 +84,7 @@ Download EpiK Portal to fill the application form. You will receive 201 tEPK aft
 
 ##### 5.2 Register
 
-201 tEPK is enough to init a EpiK Protocol Node with 2GB storage space. 512MB sector size and 4 sectors is recommended. Miner need to send a message to EpiK Protocol Testnet to register a new miner via the following codes:
+200 tEPK is enough to init a epik node with 2GB storage space. Configuration of 512MB sector size and 4 sectors is recommended in EpiK Protocol Testnet. Miner need to send a message to EpiK Protocol Testnet to register a new miner via the following codes:
 
 ```go
 // build transaction
