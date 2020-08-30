@@ -97,7 +97,7 @@ params, err := actors.SerializeParams(&power.CreateMinerParams{
 	})
 createStorageMinerMsg := &types.Message{
 		To:    builtin.StoragePowerActorAddr,
-		From:  fromAddr,//用户地址，需要有一定余额
+		From:  fromAddr, // at least 1 tEPK balance
 		Value: big.Zero(),
 
 		Method: builtin.MethodsPower.CreateMiner,
