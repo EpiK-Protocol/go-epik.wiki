@@ -48,6 +48,8 @@ screen -S epik
 epik daemon
 ```
 
+> EpiK Testnet bootstrap nodes will be released very soon.
+
 #### 4 Create Wallet
 
 EpiK Protocol supports bls and secp256k1 wallet. Miner's wallet should be type of bls.
