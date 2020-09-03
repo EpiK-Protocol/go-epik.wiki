@@ -48,7 +48,11 @@ screen -S epik
 epik daemon
 ```
 
-> EpiK Testnet bootstrap nodes will be released very soon.
+> EpiK Testnet bootstrap nodes:
+> /ip4/171.221.243.41/tcp/38407/p2p/12D3KooWCGE4PLE2NiGXWGMacVtWcRcj1UVrXiRnx658ZXEyPhwL
+
+manual connect command:
+> epik net connect [node]
 
 #### 4 Create Wallet
 
