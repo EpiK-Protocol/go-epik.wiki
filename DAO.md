@@ -1,1 +1,0 @@
-EpiK DAO consists of Knowledge Experts (KEs), Knowledge Hunters (KHs) and Knowledge Voters (KVs).
