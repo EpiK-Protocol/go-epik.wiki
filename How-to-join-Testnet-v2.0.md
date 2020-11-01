@@ -1,7 +1,7 @@
 # Testnet reset 
 
 ## Setup node
-For miners not participating in the Testnet, follow the [how to join Testnet](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet) for environmental configuration and node installation
+For miners not participating in the Testnet, follow the [how to join Testnet v1.0](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet-v1.0) for environmental configuration and node installation
 
 Update the latest code from the Testnet node code to the master branch, and compile the node:
 
@@ -10,7 +10,7 @@ Update the latest code from the Testnet node code to the master branch, and comp
 
 ## Reset the test network data
 ### Delete history test data
-Nodes that have participated in the Testnet need to reinitialize the miner after deleting the Testnet data.
+Nodes that have participated in the Testnet v1.0 need to reinitialize the miner after deleting the Testnet data.
 Delete existing Testnet data:
 
 	rm -rf ~/.epik
@@ -44,4 +44,4 @@ eg:
 You need to restart the node after changing the configuration.
 
 ## Join the Testnet
-Recreate the miner according to the document [how to join Testnet](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet) and start the node.
+Recreate the miner according to the document [how to join Testnet v1.0](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet-v1.0) and start the node.
