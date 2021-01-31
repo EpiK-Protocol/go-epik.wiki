@@ -48,13 +48,13 @@ You need to restart the node after changing the configuration.
 Add enough mining collateral for each miner
 
 ```
-epik-miner actor add-pledge 1000epk
+epik-miner actor add-pledge 1000epk [--from=<pledgor address>]
 ```
 
 Withdraw mining collateral belonging to the pledgor
 
 ```
-epik-miner actor withdraw-pledge 1000epk
+epik-miner actor withdraw-pledge 1000epk [--from=<pledgor address>]
 ```
 
 ## Join the Testnet
