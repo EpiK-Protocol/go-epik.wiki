@@ -44,7 +44,18 @@ eg:
 You need to restart the node after changing the configuration.
 
 ### Miner staking
-TODO
+
+Add enough mining collateral for each miner
+
+```
+epik-miner actor add-pledge 1000epk
+```
+
+Withdraw mining collateral belonging to the pledgor
+
+```
+epik-miner actor withdraw-pledge 1000epk
+```
 
 ## Join the Testnet
 Recreate the miner according to the document [how to join Testnet v1.0](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet-v1.0) and start the node.
