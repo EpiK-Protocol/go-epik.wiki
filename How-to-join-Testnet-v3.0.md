@@ -21,7 +21,9 @@ The node with `EPIK_PATH`, `EPIK_STORAGE_PATH` is set in the environment variabl
 	rm -rf $EPIK_PATH
 	rm -rf $EPIK_STORAGE_PATH
 
-### Node configuration
+## Join the Testnet
+
+### 1 Node Configuration
 The default configuration file is ``$EPIK_PATH/config.toml` (when the `EPIK_PATH` environment variable is not configured, the file address is `~/.epik/config.toml`).
 
 The libP2P configuration of nodes in the configuration file is uncommented and modified as follows:
@@ -40,22 +42,90 @@ eg:
 		#  ConnMgrHigh = 180
 		#  ConnMgrGrace = "20s"
 		#
-	
+
+
+### 2 Launch Node
+Launch epik daemon firstly via screen.
+
+```bash
+apt install screen 
+screen -S epik
+epik daemon
+```
+
+### 3 Import Wallet
+
+Download the [EpiK Portal](https://www.epik-protocol.io/wallet) wallet, and create an account. Click the wallet name at the top left corner to get the tEPK private key, import the wallet on the node by following instructions:
+
+```bash
+screen -S verify
+./epik wallet import /path/to/epik/private_key
+```
+### 4 Create Miner
+
+```bash
+epik-miner init --nosync
+```
+
+Find your miner ID
+
+![](https://github.com/EpiK-Protocol/go-epik/blob/master/documentation/images/create_miner.png)
+
+### 5 Start Mining
+
+```bash
+epik-miner run --nosync
+```
+
+### 6 Pledge for Mining
+
+Add enough mining collateral for each miner, at least **1000EPK**.
+
+```bash
+epik-miner actor add-pledge [--from=<address>] 1001.9epk
+```
+
+Withdraw mining collateral belonging to the pledgor. Miner will lose all power if remaining collateral is less than **1000EPK**.
+
+```
+epik-miner actor withdraw-pledge [--from=<address>] 301.9epk
+```
+
+### 7 Pledge for Retrieval
+
+Add collateral for retrieval traffic. Retrieval doesn't cost any EPK.
+
+* Add
+
+Any amount is OK, 1 EPK 10 MiB a day, refreshed the next day.
+
+```bash
+epik client retrieve-pledge [--from=<address>] 95.5epk
+```
+
+* Apply for withdrawal
+
+1) Withdrawable in 3 days. 
+2) Lose traffic immediately.
+
+```bash
+epik client retrieve-apply [--from=<address>] 95.5epk
+```
+
+* Withdraw
+
+```bash
+epik client retrieve-withdraw [--from=<address>] 95.5epk
+```
+
+## Restart Nodes
+
 You need to restart the node after changing the configuration.
 
-### Miner staking
+```bash
+#start node
+epik daemon
 
-Add enough mining collateral for each miner
-
+#start miner
+epik-miner run --nosync
 ```
-epik-miner actor add-pledge 1000epk [--from=<pledgor address>]
-```
-
-Withdraw mining collateral belonging to the pledgor
-
-```
-epik-miner actor withdraw-pledge 1000epk [--from=<pledgor address>]
-```
-
-## Join the Testnet
-Recreate the miner according to the document [how to join Testnet v1.0](https://github.com/EpiK-Protocol/go-epik/wiki/How-to-join-Testnet-v1.0) and start the node.
