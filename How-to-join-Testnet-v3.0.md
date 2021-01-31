@@ -93,7 +93,7 @@ epik-miner actor withdraw-pledge [--from=<address>] 301.9epk
 
 ### 7 Pledge for Retrieval
 
-Add collateral for retrieval traffic. Retrieval doesn't cost any EPK.
+Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any EPK.
 
 * Add
 
