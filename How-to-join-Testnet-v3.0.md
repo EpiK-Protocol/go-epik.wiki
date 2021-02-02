@@ -5,8 +5,29 @@ For miners not participating in the Testnet, follow the [how to join Testnet v1.
 
 Update the latest code from the Testnet node code to the master branch, and compile the node:
 
+* Update dependency
+
+```
+#ubuntu
+sudo apt update
+sudo apt install mesa-opencl-icd ocl-icd-opencl-dev gcc git bzr jq pkg-config curl clang build-essential hwloc libhwloc-dev wget -y 
+sudo apt upgrade -y
+
+```
+
+* Update code
+
+```
+	git pull --rebase
+	git submodule update --init
+```	
+* Build node
+
+```
 	make all
 	sudo make install
+```
+
 
 ## Reset the test network data
 ### Delete history test data
@@ -71,13 +92,35 @@ Find your miner ID
 
 ![](https://github.com/EpiK-Protocol/go-epik/blob/master/documentation/images/create_miner.png)
 
-### 5 Start Mining
+
+### 5 Miner Configuration
+The miner's default configuration file is ``$EPIK_MINER_PATH/config.toml` (when the `EPIK_MINER_PATH` environment variable is not configured, the file address is `~/.epikminer/config.toml`).
+
+The libP2P configuration of nodes in the configuration file is uncommented and modified as follows:
+
+`ListenAddresses` network ports are configured as fixed ports, and the default can be configured as `2458`;
+
+Announceurls changes the `public_ip` of the AnnounceAddresses to a node's public network IP.
+
+eg:
+
+		[Libp2p]
+		   ListenAddresses = ["/ip4/0.0.0.0/tcp/2458", "/ip6/::/tcp/2458"]
+	   AnnounceAddresses = ["/ip4/public_ip/tcp/2458"]
+		#  NoAnnounceAddresses = []
+		#  ConnMgrLow = 150
+		#  ConnMgrHigh = 180
+		#  ConnMgrGrace = "20s"
+		#
+
+
+### 6 Start Mining
 
 ```bash
 epik-miner run --nosync
 ```
 
-### 6 Pledge for Mining
+### 7 Pledge for Mining
 
 Add enough mining collateral for each miner, at least **1000EPK**.
 
@@ -91,7 +134,7 @@ Withdraw mining collateral belonging to the pledgor. Miner will lose all power i
 epik-miner actor withdraw-pledge [--from=<address>] 301.9epk
 ```
 
-### 7 Pledge for Retrieval
+### 8 Pledge for Retrieval
 
 Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any EPK.
 
