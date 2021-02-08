@@ -21,14 +21,14 @@ brew install go bzr jq pkg-config rustup hwloc
 * Update code
 
 ```
-	git pull --rebase
-	git submodule update --init
+git pull --rebase
+git submodule update --init
 ```	
 * Build node
 
 ```
-	make all
-	sudo make install
+make all
+sudo make install
 ```
 
 
@@ -58,14 +58,14 @@ Announceurls changes the `public_ip` of the AnnounceAddresses to a node's public
 
 eg:
 
-		[Libp2p]
-		   ListenAddresses = ["/ip4/0.0.0.0/tcp/1347", "/ip6/::/tcp/1347"]
-	   AnnounceAddresses = ["/ip4/public_ip/tcp/1347"]
-		#  NoAnnounceAddresses = []
-		#  ConnMgrLow = 150
-		#  ConnMgrHigh = 180
-		#  ConnMgrGrace = "20s"
-		#
+	[Libp2p]
+	  ListenAddresses = ["/ip4/0.0.0.0/tcp/1347", "/ip6/::/tcp/1347"]
+	  AnnounceAddresses = ["/ip4/public_ip/tcp/1347"]
+	  #  NoAnnounceAddresses = []
+	  #  ConnMgrLow = 150
+	  #  ConnMgrHigh = 180
+	  #  ConnMgrGrace = "20s"
+	  #
 
 
 ### 2 Launch Node
@@ -107,14 +107,14 @@ Announceurls changes the `public_ip` of the AnnounceAddresses to a node's public
 
 eg:
 
-		[Libp2p]
-		   ListenAddresses = ["/ip4/0.0.0.0/tcp/2458", "/ip6/::/tcp/2458"]
-	   AnnounceAddresses = ["/ip4/public_ip/tcp/2458"]
-		#  NoAnnounceAddresses = []
-		#  ConnMgrLow = 150
-		#  ConnMgrHigh = 180
-		#  ConnMgrGrace = "20s"
-		#
+	[Libp2p]
+	  ListenAddresses = ["/ip4/0.0.0.0/tcp/2458", "/ip6/::/tcp/2458"]
+	  AnnounceAddresses = ["/ip4/public_ip/tcp/2458"]
+	  #  NoAnnounceAddresses = []
+	  #  ConnMgrLow = 150
+	  #  ConnMgrHigh = 180
+	  #  ConnMgrGrace = "20s"
+	  #
 
 
 ### 6 Start Mining
