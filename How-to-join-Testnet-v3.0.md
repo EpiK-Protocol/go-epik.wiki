@@ -13,6 +13,9 @@ sudo apt update
 sudo apt install mesa-opencl-icd ocl-icd-opencl-dev gcc git bzr jq pkg-config curl clang build-essential hwloc libhwloc-dev wget -y 
 sudo apt upgrade -y
 
+#macOS
+brew install go bzr jq pkg-config rustup hwloc
+
 ```
 
 * Update code
