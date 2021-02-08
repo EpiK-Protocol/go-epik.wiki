@@ -122,13 +122,13 @@ epik-miner run --nosync
 
 ### 7 Pledge for Mining
 
-Add enough mining collateral for each miner, at least **1000EPK**.
+Add enough mining collateral for each miner, at least **1000tEPK**.
 
 ```bash
-epik-miner actor add-pledge [--from=<address>] 1001.9epk
+epik-miner actor add-pledge [--from=<address>] 1000epk
 ```
 
-Withdraw mining collateral belonging to the pledgor. Miner will lose all power if remaining collateral is less than **1000EPK**.
+Withdraw mining collateral belonging to the pledgor. Miner will lose all power if remaining collateral is less than **1000tEPK**.
 
 ```
 epik-miner actor withdraw-pledge [--from=<address>] 301.9epk
@@ -136,11 +136,11 @@ epik-miner actor withdraw-pledge [--from=<address>] 301.9epk
 
 ### 8 Pledge for Retrieval
 
-Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any EPK.
+Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any tEPK.
 
 * Add
 
-Any amount is OK, 1 EPK 10 MiB a day, refreshed the next day.
+Any amount is OK, 1 tEPK 10 MiB a day, refreshed the next day.
 
 ```bash
 epik client retrieve-pledge [--from=<address>] 95.5epk
