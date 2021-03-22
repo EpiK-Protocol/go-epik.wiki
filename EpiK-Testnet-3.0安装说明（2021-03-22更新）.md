@@ -289,7 +289,7 @@ epik-miner info
 cat ~/.epik/token
 ```
 
-### 2.配置epik daemon API地址
+#### 2.配置epik daemon API地址
 在上面第14步启动Miner之前，指定epik daemon的API远程地址
 ```
 export FULLNODE_API_INFO=<api_token>:/ip4/<epik_daemon_ip>/tcp/<epik_daemon_port>/http
