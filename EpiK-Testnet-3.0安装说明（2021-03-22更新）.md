@@ -279,7 +279,7 @@ epik-miner info
 #epik daemon rpc监听端口
 #  ListenAddress = "/ip4/127.0.0.1/tcp/1234/http"
 #远程访问epik daemon rpc的地址
-#  RemoteListenAddress = ["/ip4/0.0.0.0/tcp/1234","/ip6/:::/tcp/1234"]         
+#  RemoteListenAddress = ["/ip4/0.0.0.0/tcp/1234","/ip6/::/tcp/1234"]         
 #rpc超时时间                    
 #  Timeout = "30s"                                      
 #
