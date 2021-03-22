@@ -283,9 +283,9 @@ In step 9 above, modify the `ReoteListenAddress` in the `~/.epik/config.toml` fi
 # Default config:
 [API]
 #epik daemon rpc Listening Port
-#  ListenAddress = "/ip4/127.0.0.1/tcp/1234/http"
+#  ListenAddress = "/ip4/0.0.0.0/tcp/1234/http"
 #Remote access the address of epik daemon rcp
-#  RemoteListenAddress = ["/ip4/0.0.0.0/tcp/1234","/ip6/:::/tcp/1234"]         
+#  RemoteListenAddress = "/ip4/0.0.0.0/tcp/1234/http"         
 #rpc time out                  
 #  Timeout = "30s"                                      
 #
