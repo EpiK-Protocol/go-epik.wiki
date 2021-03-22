@@ -126,15 +126,15 @@ epik-miner run --nosync
 ### 7 Pledge for Mining
 
 Add enough mining collateral for each miner, at least **1000tEPK**.
-
+> fxxxxx - miner address
 ```bash
-epik client mining-pledge add [--from=<address>] <minerAddress> 1000epk
+epik client mining-pledge add [--from=<address>] fxxxxx 1000epk
 ```
 
 Withdraw mining collateral belonging to the pledgor. Miner will lose all power if remaining collateral is less than **1000tEPK**.
-
+> fxxxxx - miner address
 ```
-epik client mining-pledge withdraw [--from=<address>] <minerAddress> 301.9epk
+epik client mining-pledge withdraw [--from=<address>] fxxxxx 301.9epk
 ```
 
 ### 8 Pledge for Retrieval
