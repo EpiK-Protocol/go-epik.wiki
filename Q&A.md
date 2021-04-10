@@ -1,6 +1,6 @@
-### 1. 关于`epik-miner info`显示信息的解释
+### 1. Explanation about `epik-miner info`
 ```
-## 示例
+## Example
 
 Chain: [sync ok] [basefee 100 aEPK]
 Miner: f09999 (8 MiB sectors)
@@ -23,38 +23,38 @@ Total Spendable:  5011520.464 EPK
 Sectors:
 	Total: 92
 	Proving: 91
-        Removed: 1
+	Removed: 1
 ```
 
-* `Power` 
-链上有效文件的生效算力
-* `Raw`
-链上有效文件的原值算力，约等于文件的实际大小
-* `Committed`
-链上已提交扇区的总空间大小
-* `Proving`
-链上有效扇区的总空间大小
-* `Expected block win rate`
-预计每天能产出多少个区块
-* `Deals`
-总共提交的deal数量
-* `Active`
-已封装到扇区且生效算力的deal数量
-* `Miner Balance`
-Miner拥有的总资产，包括锁定的、未锁定的、抵押
-* `Vesting`
-处于锁定期的矿工奖励
-* `Available`
-矿工可提出的资产，包括锁定到期的矿工奖励
-* `Mining Pledge`
-矿工抵押金额
-* `Worker Balance`
-worker账户余额
-* `Total Spendable`
-矿工所有可用余额，包括`Available`和`Worker Balance`
-* `Sectors: Total`
-提交的扇区总数
-* `Sectors: Proving`
-有效扇区总数
-* `Sectors: Removed`
-移除的扇区总数，移除的原因包括：过期未完成上链、长时间未提交POST证明导致失效、人为终止等
+* `Power(this miner/network)` 
+Effective power from active deals.
+* `Raw(this miner/network)`
+Raw power from active deals, almost the same as total size of files.
+* `Committed(this miner)`
+Total size of sectors committed, 8 MiB per sector.
+* `Proving(this miner)`
+Total size of effective sectors, 8 MiB per sector.
+* `Expected block win rate(this miner)`
+Expected number of blocks daily mined.
+* `Deals(this miner)`
+Total number of deals submitted.
+* `Active(this miner)`
+ Total number of effective deals.
+* `Miner Balance(this miner)`
+Miner balance, including vesting/vested mining rewards and mining pledge.
+* `Vesting(this miner)`
+Locked mining rewards.
+* `Available(this miner)`
+Withdrawable miner funds, including vested rewards.
+* `Mining Pledge(this miner)`
+Pledge for mining.
+* `Worker Balance(this miner)`
+Worker balance.
+* `Total Spendable(this miner)`
+Total withdrawable funds, including `Available` and `Worker Balance`.
+* `Sectors: Total(this miner)`
+Total number of sectors submitted.
+* `Sectors: Proving(this miner)`
+Number of effective sectors.
+* `Sectors: Removed(this miner)`
+Number of sectors removed, the possible reasons are: the sector isn't activated before proposal expiration, no window PoSt submitted for a too long time and terminated by the miner, etc.
