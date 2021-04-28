@@ -5,7 +5,7 @@ To run a Epik node, your computer must have:
 
 * macOS or Linux installed. Windows is not yet supported, you can use a virtual machine or Docker on Windows.
 * 8-core CPU and 16 GiB RAM. Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
-* Enough space to store the current Epik chain (preferably on an SSD storage medium).
+* Enough space to store the current Epik chain (preferably on an 1T SSD storage medium).
 
 ## Setup node
 
