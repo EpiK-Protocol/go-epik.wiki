@@ -197,7 +197,7 @@ eg:
 ### 6 Start Mining
 
 ```bash
-epik-miner run --nosync
+epik-miner run
 ```
 
 ### 7 Pledge for Mining
@@ -250,5 +250,5 @@ You need to restart the node after changing the configuration.
 epik daemon
 
 #start miner
-epik-miner run --nosync
+epik-miner run
 ```
