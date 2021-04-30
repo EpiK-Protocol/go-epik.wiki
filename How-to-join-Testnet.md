@@ -43,7 +43,15 @@ sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.
 
 * XCode Command Line Tools
 
-	EpiK requires that XCode CLI tools be installed before building the EpiK binaries. Install Xcode if Xcode is not install:
+	EpiK requires that XCode CLI tools be installed before building the EpiK binaries. 
+
+	Check if you already have the tools:
+
+	```sh
+	xcode-select -p
+	```
+
+	Install Xcode if Xcode is not install:
 
 	```sh
 	xcode-select --install
