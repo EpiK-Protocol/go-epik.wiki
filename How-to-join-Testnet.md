@@ -17,6 +17,10 @@ You will need the following software installed to install and run Epik.
 
 Building Epik requires some system dependencies, usually provided by your distribution.
 
+#####  windows 10
+
+* Install ubuntu 18.04 LTS for Windows First.(https://www.microsoft.com/store/productId/9N9TNGVNDL3Q)
+* Operate the same as ubuntu.
 
 ##### Ubuntu/Debian
 
@@ -24,6 +28,16 @@ Building Epik requires some system dependencies, usually provided by your distri
 sudo apt install mesa-opencl-icd ocl-icd-opencl-dev gcc git bzr jq pkg-config curl clang build-essential hwloc libhwloc-dev wget -y && sudo apt upgrade -y
 
 ```
+
+##### Amazon Linux 2
+
+```sh
+sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm; sudo yum install -y git gcc bzr jq pkgconfig clang llvm mesa-libGL-devel opencl-headers ocl-icd ocl-icd-devel hwloc-devel
+
+```
+
+
+
 
 #####  macOS
 
