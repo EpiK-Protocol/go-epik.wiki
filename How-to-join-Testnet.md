@@ -1,7 +1,7 @@
-# Join the Epik 
+# Join the EpiK 
 
 ## Minimal requirements
-To run a Epik node, your computer must have:
+To run a EpiK node, your computer must have:
 
 * macOS or Linux installed. Windows is not yet supported, you can use a virtual machine or Docker on Windows.
 * 8-core CPU and 16 GiB RAM. Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
@@ -11,11 +11,11 @@ To run a Epik node, your computer must have:
 
 ### Software dependencies
 
-You will need the following software installed to install and run Epik.
+You will need the following software installed to install and run EpiK.
 
 #### System-specific
 
-Building Epik requires some system dependencies, usually provided by your distribution.
+Building EpiK requires some system dependencies, usually provided by your distribution.
 
 #####  windows 10
 
@@ -43,7 +43,7 @@ sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.
 
 * XCode Command Line Tools
 
-	Epik requires that XCode CLI tools be installed before building the Epik binaries. Install Xcode if Xcode is not install:
+	EpiK requires that XCode CLI tools be installed before building the EpiK binaries. Install Xcode if Xcode is not install:
 
 	```sh
 	xcode-select --install
@@ -65,10 +65,10 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
 #### Go
-To build Epik, you need a working installation of [Go 1.15.5 or higher](https://golang.org/dl/).
+To build EpiK, you need a working installation of [Go 1.15.5 or higher](https://golang.org/dl/).
 
 
-## Build and install Epik
+## Build and install EpiK
 
 #### Clone the repository:
 
@@ -88,13 +88,13 @@ sudo make install
 
 > If you are in China, check out the specific tips.
 
-* Speed up proof parameter download for first boot. Running Epik requires the download of chain's proof parameters which are large files which by default are hosted outside of China and very slow to download there. Set the following environment variable before node start:
+* Speed up proof parameter download for first boot. Running EpiK requires the download of chain's proof parameters which are large files which by default are hosted outside of China and very slow to download there. Set the following environment variable before node start:
 
 	```
 	export IPFS_GATEWAY=https://proof-parameters.s3.cn-south-1.jdcloud-oss.com/ipfs/
 	
 	```
-* Speed up Go module download during builds. Building Epik requires downloading a few Go modules. These are usually hosted on Github, which has very low bandwidth from China. Setting the following variable before running Epik:
+* Speed up Go module download during builds. Building EpiK requires downloading a few Go modules. These are usually hosted on Github, which has very low bandwidth from China. Setting the following variable before running EpiK:
 
 	```
 	export GOPROXY=https://goproxy.cn
