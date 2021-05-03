@@ -199,6 +199,10 @@ eg:
 ```bash
 epik-miner run
 ```
+>Change coinbase address
+```
+epik-miner actor set-coinbase --really-do-it {Coinbase}
+```
 
 ### 7 Pledge for Mining
 
