@@ -239,6 +239,11 @@ epik client mining-pledge add [--from=<address>] {MinerID} 1000EPK
 ```
 epik client mining-pledge withdraw [--from=<address>] {MinerID} 301.9EPK
 ```
+矿工可以使用下面的命令修改矿工收益地址，从而避免私钥泄漏
+```
+# {Coinbase}为指定的收益地址
+epik-miner actor set-coinbase --really-do-it {Coinbase}
+```
 
 #### 16.访问流量质押
 矿工需要通过质押EPK获取每日可读取流量（10Mb/EPK/DAY），用于从其它矿工获取文件，文件获取仅消耗每日流量额度，不消耗EPK，流量额度每天会重置，未质押流量的Miner无法同步数据文件，无法生成有效算力，建议最低质押100EPK以上，推荐质押1000EPK。
