@@ -229,6 +229,11 @@ AnnounceAddresses = ["/ip4/public_ip/tcp/2458"]
 ```
 epik-miner run --nosync
 ```
+>矿工可以使用下面的命令修改矿工收益地址，从而避免私钥泄漏
+```
+# {Coinbase}为指定的收益地址
+epik-miner actor set-coinbase --really-do-it {Coinbase}
+```
 
 #### 15.质押Miner
 每个miner需要质押足够数量的1000EPK才能获得算力参与出块，这里会使用上一步得到的MinerID，可以通过--from指定转账使用的钱包地址。
@@ -238,11 +243,6 @@ epik client mining-pledge add [--from=<address>] {MinerID} 1000EPK
 出质人可以随时提出自己质押的那部分代币，如果质押余额低于1000EPK则立即失去所有算力。
 ```
 epik client mining-pledge withdraw [--from=<address>] {MinerID} 301.9EPK
-```
-矿工可以使用下面的命令修改矿工收益地址，从而避免私钥泄漏
-```
-# {Coinbase}为指定的收益地址
-epik-miner actor set-coinbase --really-do-it {Coinbase}
 ```
 
 #### 16.访问流量质押
