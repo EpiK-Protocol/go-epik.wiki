@@ -3,9 +3,9 @@
 ## Minimal requirements
 To run a EpiK node, your computer must have:
 
-* macOS or Linux installed. Windows is not yet supported, you can use a virtual machine or Docker on Windows.
+* macOS or Linux installed. Windows is supported with wsl2.
 * 8-core CPU and 16 GiB RAM. Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
-* Enough space to store the current Epik chain (preferably on an 1T SSD storage medium).
+* Enough space to store the current EpiK chain (preferably on an 1T SSD storage medium).
 
 ## Setup node
 
@@ -146,7 +146,7 @@ eg:
 
 
 ### 2 Launch Node
-Launch epik daemon firstly via screen.
+Launch EpiK daemon firstly via screen.
 
 ```bash
 apt install screen 
@@ -199,7 +199,9 @@ eg:
 ```bash
 epik-miner run
 ```
->Change coinbase address
+
+> Change coinbase address
+
 ```
 # {Coinbase} is a wallet address to receive miner reward
 epik-miner actor set-coinbase --really-do-it {Coinbase}
@@ -208,33 +210,47 @@ epik-miner actor set-coinbase --really-do-it {Coinbase}
 ### 7 Pledge for Mining
 
 Add enough mining collateral for each miner, at least **1000tEPK**.
+
 > fxxxxx - miner address
+
 ```bash
 epik client mining-pledge add [--from=<address>] fxxxxx 1000epk
 ```
 
 Withdraw mining collateral belonging to the pledgor. Miner will lose all power if remaining collateral is less than **1000tEPK**.
+
 > fxxxxx - miner address
+
 ```
 epik client mining-pledge withdraw [--from=<address>] fxxxxx 301.9epk
 ```
 
 ### 8 Pledge for Retrieval
 
-Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any tEPK.
+Retrieving data from remote miners requires collateral for traffic. Retrieval doesn't cost any tEPK. Miners also need to pledge tokens when encapsulating data.
 
 * Add
 
-Any amount is OK, 1 tEPK 10 MiB a day, refreshed the next day.
+Any amount is OK, 1 tEPK 10 MiB a day, refreshed the next day. Binding your miner address, separated by commas, and using the bound address as data collateral when the miner encapsulates data. If the address is only the address of the data index, there is no need to bind the miner.
 
 ```bash
-epik client retrieve-pledge [--from=<address>] 95.5epk
+epik client retrieve-pledge [--from=<address>] [--miner=<minerId> 95.5epk
 ```
 
-* Apply for withdrawal
+* Bind miners(optional)
 
-1) Withdrawable in 3 days. 
-2) Lose traffic immediately.
+If more than one Miner address is newly bound, the traffic consumed by the miner encapsulating data after the binding will also be deducted from that address.
+
+```bash
+
+epik client retrieve-bind [--from=<address>] minerId1 minerId2 ...
+
+```
+
+
+* Apply for withdrawal
+ *  Withdrawable in 3 days. 
+ * Lose traffic immediately.
 
 ```bash
 epik client retrieve-apply [--from=<address>] 95.5epk
