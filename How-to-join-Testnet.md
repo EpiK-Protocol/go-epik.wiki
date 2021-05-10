@@ -201,6 +201,7 @@ epik-miner run
 ```
 >Change coinbase address
 ```
+# {Coinbase} is a wallet address to receive miner reward
 epik-miner actor set-coinbase --really-do-it {Coinbase}
 ```
 
