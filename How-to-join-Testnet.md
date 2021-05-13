@@ -231,10 +231,10 @@ Retrieving data from remote miners requires collateral for traffic. Retrieval do
 
 * Add
 
-Any amount is OK, 1 tEPK 10 MiB a day, refreshed the next day. Binding your miner address, separated by commas, and using the bound address as data collateral when the miner encapsulates data. If the address is only the address of the data index, there is no need to bind the miner.
+Any amount is OK, 1 tEPK 10 MiB a day, refreshed the next day. Binding your miner address, separated by commas, and using the bound address as data collateral when the miner encapsulates data. If the address is only the address of the data index, there is no need to bind the miner. **The block miner must bind the retrieval data address, otherwise the data cannot be encapsulated to increase computing power**
 
 ```bash
-epik client retrieve-pledge [--from=<address>] [--miner=<minerId> 95.5epk
+epik client retrieve-pledge [--from=<address>] --miner=<minerId> 200epk
 ```
 
 * Bind miners(optional)
