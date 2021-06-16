@@ -5,7 +5,7 @@ To run a EpiK node, your computer must have:
 
 * macOS or Linux installed. Windows is supported with wsl2.
 * 8-core CPU and 16 GiB RAM. Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
-* Enough space to store the current EpiK chain (preferably on an 1T SSD storage medium).
+* Enough space to store the current EpiK chain (preferably on an 250G SSD and 3T HDD storage medium).
 
 ## Setup node
 
@@ -144,6 +144,31 @@ eg:
 	  #  ConnMgrGrace = "20s"
 	  #
 
+#### Node Split Store
+Nodes support the separation of hot and cold storage of data. Users can save hot data on SSD and cold data on HDD disks to reduce storage costs.
+
+##### Node configuration
+By default, data is not separated by hot and cold. To support separation, configuration is required:
+
+```
+[Chainstore]
+  EnableSplitstore = true
+  [Chainstore.Splitstore]
+    HotStoreType = "badger"
+#    TrackingStoreType = ""
+#    MarkSetType = ""
+    EnableFullCompaction = true
+#    EnableGC = false
+    Archival = true
+#    EnableColdDrop = false
+```
+
+##### Add cold storage path
+Sets the cold data storage environment variable `EPIK_COLD_PATH` in the specified location. (Without setting environment variables, the data is stored in `$EPIK_PATH/datastore/splitstore`)
+
+```
+export EPIK_COLD_PATH=/path/to/cold_data
+```
 
 ### 2 Launch Node
 Launch EpiK daemon firstly via screen.
@@ -181,6 +206,8 @@ The libP2P configuration of nodes in the configuration file is uncommented and m
 `ListenAddresses` network ports are configured as fixed ports, and the default can be configured as `2458`;
 
 Announceurls changes the `public_ip` of the AnnounceAddresses to a node's public network IP.
+
+**Notice:After the miner is configured with public network IP, other nodes can retrieve data from the node, and the miner can obtain the Retrieve reward.**
 
 eg:
 
