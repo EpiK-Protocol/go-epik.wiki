@@ -58,16 +58,3 @@ Total number of sectors submitted.
 Number of effective sectors.
 * `Sectors: Removed(this miner)`
 Number of sectors removed, the possible reasons are: the sector isn't activated before proposal expiration, no window PoSt submitted for a too long time and terminated by the miner, etc.
-
-### 2. How to retrieve manifesto
-Manifesto is the first file stored on EpiK network. It is uploaded by genesis expert, that is **f01000**.
-
-List all files of genesis expert, the info returned includes `PieceCid`, `RootCid` and `Size` of each file.
-```bash
-epik expert file list f01000
-```
-Retrieve manifesto file.
->Replace `{manifestoPieceCid}` and `{manifestoRootCid}` with the mainnet value.
-```bash
-epik client retrieve --miner=f01001 --pieceCid={manifestoPieceCid} {manifestoRootCid} ./manifesto
-```
