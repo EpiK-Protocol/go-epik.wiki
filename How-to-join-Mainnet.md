@@ -122,7 +122,7 @@ The node with `EPIK_PATH`, `EPIK_STORAGE_PATH` is set in the environment variabl
 	rm -rf $EPIK_PATH
 	rm -rf $EPIK_STORAGE_PATH
 
-## Join the Testnet
+## Join the Mainnet
 
 ### 1 Node Configuration
 The default configuration file is ``$EPIK_PATH/config.toml` (when the `EPIK_PATH` environment variable is not configured, the file address is `~/.epik/config.toml`).
