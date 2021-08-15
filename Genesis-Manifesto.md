@@ -5,7 +5,6 @@ List all files of genesis expert, the info returned includes `PieceCid`, `RootCi
 epik expert file list f01000
 ```
 Retrieve manifesto file. This may take a long time to finish.
->Replace `{manifestoPieceCid}` and `{manifestoRootCid}` with the mainnet value.
 ```bash
-epik client retrieve --miner=f01001 --pieceCid={manifestoPieceCid} {manifestoRootCid} ./manifesto
+epik client retrieve --miner=f01001 --pieceCid=baga6ea4seaqliyi32iihlk2mzbjpmt3nrotnwr2ikhhdv6exfy5ajbrjde4jgeq bafk2bzacebhc2jddzjp2dbmncfkzp65hcghctexr434klqmfptyko2ri5vscm ./manifesto
 ```
