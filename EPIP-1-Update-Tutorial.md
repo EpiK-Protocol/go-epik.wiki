@@ -16,7 +16,7 @@ In order to avoid unrecoverable failures of the nodes, the efficiency of the use
 - Fixed an issue where data could not be re-sealed after SEAL failed;
 - Optimize the calculation of domain expert voting rewards;
 
-## How to Handle pledge
+## How to Transfer Pledge
 
 Because miner's base pledge has a withdrawal time, users need to submit a withdrawal request first. Miner's base pledge can apply withdraw or transfer to other miners.
 
