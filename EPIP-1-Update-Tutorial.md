@@ -20,12 +20,23 @@ In order to avoid unrecoverable failures of the nodes, the efficiency of the use
 
 Update the latest version of the code and restart the node after compilation.
 
-#### Step 1 - rebuild node
+#### Step 1 - download the latest codes
 
 ```
 cd go-epik
 git checkout master
 git pull
+```
+#### Step 2 - check the commit hash
+
+```
+git log
+# check the latest commit hash is XXX (the hash will be updated in this file at Sep 23 15:25:00 UTC 2021)
+```
+
+#### Step 3 - rebuild the codes
+
+```
 make all
 make install
 ```
