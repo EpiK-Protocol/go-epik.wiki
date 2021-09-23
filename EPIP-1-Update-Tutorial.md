@@ -41,7 +41,7 @@ git pull
 git log
 ```
 
-check the latest commit hash is XXX (the hash will be updated in this tutorial at **Sep 23 15:25:00 UTC 2021**)
+check the latest commit hash is **f893b46c0688ef8b0b95cb1f634fded30a96c247**
 
 
 #### Step 3 - rebuild the codes
