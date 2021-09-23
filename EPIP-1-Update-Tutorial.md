@@ -6,7 +6,7 @@ EPIP-1 aims to change the lock-up period of the basic pledge from 0 days to 60 d
 
 If you want to activate a knowledge node, you need to pledge 1000 EPK as the basic collateral. Before EPIP-1 taking effect, you could withdraw the basic collateral immediately. After EPIP-1 taking effect, you have to wait 60 days after applying for withdrawal before getting back the 1000 EPK.
 
-In order to avoid unrecoverable failures of the nodes, the efficiency of the use of funds is reduced, we have upgraded go-epik to support the transfer pledge function. The latest version will be committed to [go-epik/master](https://github.com/EpiK-Protocol/go-epik/tree/master) branch tagged with _EPIP-1 Update_ at *Sep 23 15:25:00 UTC 2021*.
+In order to avoid unrecoverable failures of the nodes, the efficiency of the use of funds is reduced, we have upgraded go-epik to support the transfer pledge function. The latest version will be committed to [go-epik/master](https://github.com/EpiK-Protocol/go-epik/tree/master) branch tagged with _EPIP-1 Update_ at **Sep 23 15:25:00 UTC 2021**.
 
 # EPIP-1 Update
 
@@ -33,7 +33,7 @@ git pull
 git log
 ```
 
-check the latest commit hash is XXX (the hash will be updated in this tutorial at *Sep 23 15:25:00 UTC 2021*)
+check the latest commit hash is XXX (the hash will be updated in this tutorial at **Sep 23 15:25:00 UTC 2021**)
 
 
 #### Step 3 - rebuild the codes
