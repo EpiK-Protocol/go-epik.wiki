@@ -16,6 +16,31 @@ In order to avoid unrecoverable failures of the nodes, the efficiency of the use
 - Fixed an issue where data could not be re-sealed after SEAL failed;
 - Optimize the calculation of domain expert voting rewards;
 
+## How to Handle pledge
+
+Because miner's base pledge has a withdrawal time, users need to submit a withdrawal request first. Miner's base pledge can apply withdraw or transfer to other miners.
+
+### Apply for withdraw
+The current miner's redemption cycle is `T+60`, and the user needs to submit withdrawal request first and can withdraw the token only after the redemption time reaches.
+
+```
+epik client mining-pledge applyfor-withdraw <minerId>
+```
+
+### Withdraw pledge
+Withdraw the pledged token after the time is reached.
+
+```
+epik client mining-pledge withdraw <minerId>
+```
+
+### Transfer pledge
+Users can transfer miner's base pledge token to other miners.
+
+```
+epik client mining-pledge transfer <srcMinerId> <destMinerId>
+```
+
 ## How to Upgrade 
 
 Update the latest version of the code and restart the node after compilation.
