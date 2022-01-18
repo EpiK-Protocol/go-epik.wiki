@@ -124,7 +124,7 @@ The node with `EPIK_PATH`, `EPIK_STORAGE_PATH` is set in the environment variabl
 
 ## Join the Mainnet
 
-### 1 Node Configuration
+### Node Configuration
 The default configuration file is ``$EPIK_PATH/config.toml` (when the `EPIK_PATH` environment variable is not configured, the file address is `~/.epik/config.toml`).
 
 The libP2P configuration of nodes in the configuration file is uncommented and modified as follows:
@@ -143,6 +143,13 @@ eg:
 	  #  ConnMgrHigh = 180
 	  #  ConnMgrGrace = "20s"
 	  #
+
+### Sync Data From Snapshot
+Epik will automatically sync to the latest chain head by fetching the block headers from the current head down to the last synced epoch. Due to the large amount of data on the Mainnet, chain data can be loaded from the snapshot.
+
+```
+epik daemon --import-snapshot https://snapshot.epik-protocol.io/latest.car
+```
 
 #### Node Split Store
 Nodes support the separation of hot and cold storage of data. Users can save hot data on SSD and cold data on HDD disks to reduce storage costs.
