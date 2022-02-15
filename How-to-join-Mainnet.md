@@ -166,7 +166,7 @@ By default, data is not separated by hot and cold. To support separation, config
 #    MarkSetType = ""
     EnableFullCompaction = true
 #    EnableGC = false
-#    Archival = false
+    Archival = true
 #    EnableColdDrop = false
 ```
 
