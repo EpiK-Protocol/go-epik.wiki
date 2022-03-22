@@ -5,7 +5,7 @@ To run a EpiK node, your computer must have:
 
 * macOS or Linux installed. Windows is supported with wsl2.
 * 8-core CPU and 16 GiB RAM. Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
-* Enough space to store the current EpiK chain (preferably on an 250G SSD and 3T HDD storage medium).
+* Enough space to store the current EpiK chain (preferably on an 1000G SSD).
 
 ## Setup node
 
@@ -73,7 +73,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
 #### Go
-To build EpiK, you need a working installation of [Go 1.15.5 or higher](https://golang.org/dl/).
+To build EpiK, you need a working installation of [Go 1.16](https://golang.org/dl/).
 
 
 ## Build and install EpiK
@@ -152,30 +152,44 @@ epik daemon --import-snapshot https://snapshot.epik-protocol.io/latest.car
 ```
 
 #### Node Split Store
-Nodes support the separation of hot and cold storage of data. Users can save hot data on SSD and cold data on HDD disks to reduce storage costs.
+Nodes support the separation of hot and cold storage of data. Hot and cold nodes are separated to avoid synchronization problems caused by poor I/O performance when there is a large amount of data. But hot and cold separation requires high machine configuration, especially memory and IO.
+
+##### Split requirements
+To run a EpiK node with split ebable, your computer must have:
+
+* 8-core/16-core CPU(16-core recommands). Models with support for Intel SHA Extensions (AMD since Zen microarchitecture, or Intel since Ice Lake) will significantly speed things up.
+* 32 GiB RAM or higher. 
+* Enough space to store the current EpiK chain (preferably on an 1000G SSD).
+
 
 ##### Node configuration
 By default, data is not separated by hot and cold. To support separation, configuration is required:
 
 ```
 [Chainstore]
-  EnableSplitstore = true
+   EnableSplitstore = true
+   [Chainstore.Splitstore]
+     ColdStoreType = "universal"
+     HotStoreType = "badger"
+     MarkSetType = "map"
+     HotStoreMessageRetention = 5
+     HotStoreFullGCFrequency = 1
+```
+
+If you intend to use the discard coldstore, your also need to add the following:
+```
   [Chainstore.Splitstore]
-    HotStoreType = "badger"
-#    TrackingStoreType = ""
-#    MarkSetType = ""
-    EnableFullCompaction = true
-#    EnableGC = false
-    Archival = true
-#    EnableColdDrop = false
+    ColdStoreType = "discard"
 ```
+In general you _should not_ have to use the discard store, unless you
+are running a network assistive node (like a bootstrapper or booster)
+or have very constrained hardware with not enough disk space to
+maintain a coldstore, even with garbage collection. It is also appropriate
+for small nodes that are simply watching the chain.
 
-##### Add cold storage path
-Sets the cold data storage environment variable `EPIK_COLD_PATH` in the specified location. (Without setting environment variables, the data is stored in `$EPIK_PATH/datastore/splitstore`)
+*Warning:* Using the discard store for a general purpose node is discouraged, unless
+you really know what you are doing. Use it at your own risk.
 
-```
-export EPIK_COLD_PATH=/path/to/cold_data
-```
 
 ### 2 Launch Node
 Launch EpiK daemon firstly via screen.
