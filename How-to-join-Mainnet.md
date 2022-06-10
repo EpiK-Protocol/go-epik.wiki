@@ -242,6 +242,25 @@ eg:
 	  #
 
 
+#### config data deal strategy
+By default, Miner synchronizes and deal data from all domain experts on the chain. Miners can specify certain domain experts that need to be synchronized:
+
+    [Dealmaking]
+    #  ConsiderOnlineStorageDeals = true
+    #  ConsiderOfflineStorageDeals = true
+    #  ConsiderOnlineRetrievalDeals = true
+    #  ConsiderOfflineRetrievalDeals = true
+    #  PieceCidBlocklist = []
+    #  ExpectedSealDuration = "24h0m0s"
+    #  PublishMsgPeriod = "1h0m0s"
+    #  MaxDealsPerPublishMsg = 8
+    #  Filter = ""
+    #  RetrievalFilter = ""
+    #  MaxOngoingServedRetrievals = 32
+       AutoDealExperts = ["f01000"]
+
+*Tips:`AutoDealExperts` is an array of strings that miners can specify domain expert ids to synchronize.*
+
 ### 6 Start Mining
 
 ```bash
